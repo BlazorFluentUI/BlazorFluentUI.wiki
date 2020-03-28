@@ -38,8 +38,29 @@ If you plan on using the `Calendar` component, there is currently a mono bug tha
 ```
 app.UseLocalTimeZone();
 ```
-## 
+## App.razor
+1. `BlazorFabric` v3 and above uses a `Theme` to get colors and other settings.  You must wrap all BlazorFabric components with `FabricTheme`.  See Theming for more details.
+2. Many BlazorFabric components rely on the `Layer` component which needs a `LayerHost` to operate.  Wrap all other BlazorFabric components with a `LayerHost` if you use any components that require `Layer`.
 
+Here's how your App.razor file should look (there is plenty of flexibility here):
+```
+<FabricTheme>
+    <StylePreloader LoadAllComponents="true" />
+    <LayerHost Style="display:flex; flex-direction: row;width:100vw;height:100vh;overflow:hidden;">
+        <Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(MainLayout).Assembly }">
+            <Found Context="routeData">
+                <ResponsiveCascader>
+                    <RouteView RouteData="routeData" DefaultLayout="@typeof(MainLayout)" />
+                </ResponsiveCascader>
+            </Found>
+            <NotFound>
+                <p>Page not found.</p>
+                <DefaultButton Text="Just checking" />
+            </NotFound>
+        </Router>
+    </LayerHost>
+</FabricTheme>
+```
 
 If you're using any component that requires a Layer as part of its inner-workings (i.e. Modal, Callout, etc... anything that pops up over already drawn stuff), you need to wrap the Router with a LayerHost.
 <BlazorFabric.Layer.LayerHost Style="display:flex; flex-direction: row;width:100vw">
