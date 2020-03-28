@@ -16,8 +16,17 @@ The only exception is if you want to use `RichTextEditor`.  This component is fu
 <script src="_content/BlazorFabric.RichTextEditor/richTextEditor.js"></script>
 ```
 
-## 
-
+## Startup.cs
+Add a `using BlazorFabric` statement, then in your `ConfigureServices` method, add the following:
+```
+services.AddBlazorFabric();
+```
+### Additional steps for client-side Blazor
+Add the following component to the `Configure` method to inject css into your index.html's head:
+```
+app.AddComponent<App>("app");  // This line is created in the standard client-side template.
+app.AddComponent<GlobalRules>("#staticcs");
+```
 The Blazor team has been inconsistent with how static files from component libraries are added to projects in the past. Going forward, you'll need to add all javascript and CSS assets from the component packages manually. You can just copy/paste the section from the test app's index.html. You can also use my helper VSIX extension (may have major bugs! Be sure to compile once for assets to show up.): https://marketplace.visualstudio.com/items?itemName=LeeMcPherson.BlazorLibraryAssetHelper&ssr=false#overview
 Optionally, add Microsoft's assets package to your index.html or _Hosts.cshtml file.
 <link rel="stylesheet" href="https://static2.sharepointonline.com/files/fabric/office-ui-fabric-core/11.0.0/css/fabric.min.css" />
