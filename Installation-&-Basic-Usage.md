@@ -22,20 +22,18 @@ Add a `using BlazorFabric` statement, then in your `ConfigureServices` method, a
 services.AddBlazorFabric();
 ```
 ### Additional steps for client-side Blazor
-Add the following component to the `Configure` method to inject css into your index.html's head:
+Add the `GlobalRules` component to the `Configure` method to inject css into your index.html's head:
 ```
 app.AddComponent<App>("app");  // This line is created in the standard client-side template.
 app.AddComponent<GlobalRules>("#staticcs");
 ```
-The Blazor team has been inconsistent with how static files from component libraries are added to projects in the past. Going forward, you'll need to add all javascript and CSS assets from the component packages manually. You can just copy/paste the section from the test app's index.html. You can also use my helper VSIX extension (may have major bugs! Be sure to compile once for assets to show up.): https://marketplace.visualstudio.com/items?itemName=LeeMcPherson.BlazorLibraryAssetHelper&ssr=false#overview
-Optionally, add Microsoft's assets package to your index.html or _Hosts.cshtml file.
-<link rel="stylesheet" href="https://static2.sharepointonline.com/files/fabric/office-ui-fabric-core/11.0.0/css/fabric.min.css" />
 
-OR
+If you plan on using the `Calendar` component, there is currently a mono bug that prevents timezones from working properly.  The following package is a perfect workaround until the mono team fixes the bug.  Install the NuGet package `Toolbelt.Blazor.TimeZoneKit`, then add the following along with the previous components:
+```
+app.UseLocalTimeZone();
+```
+## 
 
-Use the tool here to generate your own MS font package: https://uifabricicons.azurewebsites.net/
-
-(Remember that the assets package has a more restrictive license. You are required to use it with/for some type of Microsoft product. However, one of their engineers said that using it hosted on Azure would be enough... but I'm not a lawyer, so use caution.)
 
 If you're using any component that requires a Layer as part of its inner-workings (i.e. Modal, Callout, etc... anything that pops up over already drawn stuff), you need to wrap the Router with a LayerHost.
 <BlazorFabric.Layer.LayerHost Style="display:flex; flex-direction: row;width:100vw">
