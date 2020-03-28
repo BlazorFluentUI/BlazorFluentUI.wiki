@@ -1,5 +1,5 @@
 # Installation
-Install NuGet package for the control you want. All packages begin with `BlazorFabric.` and end with the component name. 
+Install NuGet package for the components you want. All packages begin with `BlazorFabric.` and end with the component name. 
 
 # Setup Requirements
 ## In wwwroot/index.html or Pages/_Host.cshtml
@@ -16,12 +16,18 @@ The only exception is if you want to use `RichTextEditor`.  This component is fu
 <script src="_content/BlazorFabric.RichTextEditor/richTextEditor.js"></script>
 ```
 
+### Additional step for Server-side Blazor
+Add the `GlobalRules` component to your head tag inside _Host.cshtml:
+```
+<component type="typeof(GlobalRules)" render-mode="ServerPrerendered" />
+```
+
 ## Startup.cs
 Add a `using BlazorFabric` statement, then in your `ConfigureServices` method, add the following:
 ```
 services.AddBlazorFabric();
 ```
-### Additional steps for client-side Blazor
+### Additional steps for Client-side Blazor
 Add the `GlobalRules` component to the `Configure` method to inject css into your index.html's head:
 ```
 app.AddComponent<App>("app");  // This line is created in the standard client-side template.
