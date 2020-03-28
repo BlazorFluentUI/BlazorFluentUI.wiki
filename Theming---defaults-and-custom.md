@@ -18,3 +18,9 @@ The dark theme is slightly more complicated because while `DefaultPaletteDark` h
 var palette = new DefaultPaletteDark();
 ThemeProvider.UpdateTheme(palette, new DefaultSemanticColorsDark(palette), new DefaultSemanticTextColorsDark(palette));
 ```
+
+## Custom Themes
+If you want to create your own theme, the best tool for doing that will be here:
+[UI Fabric Theme Designer](https://aka.ms/themedesigner)
+
+Adjust three main palette colors and the tool will generate a complete palette that works with those colors.  You can then create your own class that implements `IPalette` and then insert it as your theme using `UpdateTheme`.
