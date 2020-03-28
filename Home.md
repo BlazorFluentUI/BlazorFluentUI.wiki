@@ -2,4 +2,4 @@ Welcome to the BlazorFabric wiki!
 
 Here you'll find details on how to use this UI library.
 
-1. [https://github.com/limefrogyank/BlazorFabric/wiki/Installation-&-Basic-Usage](Installation & Basic-Usage)
+1. [Installation & Basic-Usage](https://github.com/limefrogyank/BlazorFabric/wiki/Installation-&-Basic-Usage)
