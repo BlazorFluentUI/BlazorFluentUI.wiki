@@ -1,6 +1,16 @@
 # FabricTheme
 While this component is needed to work for any basic usage, you can do much, much more.
 
+## Getting Theme properties
+The current theme can be captured as a `CascadingParameter` in any component you create.  Simply add:
+```
+[CascadingParameter(Name = "Theme")]
+public ITheme Theme { get; set; }
+```
+The `Theme` property will contain color palettes, semantic colors (named for function rather than color), font styling, and effect defaults.
+
+Another way to access the theme is to subclass `FabricComponentBase`.
+
 ## Inject ThemeProvider
 To control what theme is applied, you'll first need to inject `ThemeProvider` into one of your components.
 ```
