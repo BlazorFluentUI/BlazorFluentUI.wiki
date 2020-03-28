@@ -42,7 +42,7 @@ app.UseLocalTimeZone();
 1. `BlazorFabric` v3 and above uses a `Theme` to get colors and other settings.  You must wrap all BlazorFabric components with `FabricTheme`.  See Theming for more details.
 2. Many BlazorFabric components rely on the `Layer` component which needs a `LayerHost` to operate.  Wrap all other BlazorFabric components with a `LayerHost` if you use any components that require `Layer`.
 
-Here's how your App.razor file should look (there is plenty of flexibility here):
+Here's how your App.razor file could look (there is plenty of flexibility here):
 ```
 <FabricTheme>
     <StylePreloader LoadAllComponents="true" />
@@ -55,16 +55,17 @@ Here's how your App.razor file should look (there is plenty of flexibility here)
             </Found>
             <NotFound>
                 <p>Page not found.</p>
-                <DefaultButton Text="Just checking" />
             </NotFound>
         </Router>
     </LayerHost>
 </FabricTheme>
 ```
 
-If you're using any component that requires a Layer as part of its inner-workings (i.e. Modal, Callout, etc... anything that pops up over already drawn stuff), you need to wrap the Router with a LayerHost.
-<BlazorFabric.Layer.LayerHost Style="display:flex; flex-direction: row;width:100vw">
-    <Router AppAssembly="typeof(Startup).Assembly" />
-</BlazorFabric.Layer.LayerHost>
-Add "AddBlazorFabric" to Startup.cs in Service-Configuration-Method
-	services.AddBlazorFabric();
+# Ready for UI creation!
+While the components are not exactly equivalent, you can visit the [Fluent UI Website](https://developer.microsoft.com/en-us/fluentui#/controls/web) to see what the component properties do.  
+
+We have two demo pages that demonstrate the look and operation of all components in this library.
+
+Server-side Demo:  [https://blazorfabric.azurewebsites.net/](https://blazorfabric.azurewebsites.net/)
+
+Client-side Demo:  [https://limefrogyank.github.io/BlazorFabric/](https://limefrogyank.github.io/BlazorFabric/)
