@@ -22,7 +22,14 @@ Add the `GlobalRules` component to your head tag inside _Host.cshtml:
 <component type="typeof(GlobalRules)" render-mode="ServerPrerendered" />
 ```
 
-## Startup.cs
+### Additional step for Client-side Blazor
+Add the `GlobalRules` component to your head tag inside index.html:
+```
+<style id="staticcs"></style>
+```
+
+
+## Startup.cs only ServerSide and ClientSide up to version 'Blazor WebAssembly 3.1.0'
 Add a `using BlazorFabric` statement, then in your `ConfigureServices` method, add the following:
 ```
 services.AddBlazorFabric();
@@ -38,6 +45,14 @@ If you plan on using the `Calendar` component, there is currently a mono bug tha
 ```
 app.UseLocalTimeZone();
 ```
+
+## Program.cs only ClientSide from version 'Blazor WebAssembly 3.2.0 Preview 1'
+Add a `using BlazorFabric` statement, then in your `Task Main` method, add the following:
+```
+builder.Services.AddBlazorFabric();
+builder.RootComponents.Add<GlobalRules>("#staticcs");
+```
+
 ## App.razor
 1. `BlazorFabric` v3 and above uses a `Theme` to get colors and other settings.  You must wrap all BlazorFabric components with `FabricTheme`.  See Theming for more details.
 2. Many BlazorFabric components rely on the `Layer` component which needs a `LayerHost` to operate.  Wrap all other BlazorFabric components with a `LayerHost` if you use any components that require `Layer`.
@@ -66,6 +81,6 @@ While the components are not exactly equivalent, you can visit the [Fluent UI We
 
 We have two demo pages that demonstrate the look and operation of all components in this library.
 
-Server-side Demo:  [https://blazorfabric.azurewebsites.net/](https://blazorfabric.azurewebsites.net/)
+Server-side Demo:  [https://blazorfluentui.azurewebsites.net/](https://blazorfluentui.azurewebsites.net/
 
-Client-side Demo:  [https://limefrogyank.github.io/BlazorFabric/](https://limefrogyank.github.io/BlazorFabric/)
+Client-side Demo:  [https://blazorfluentui.github.io/BlazorFluentUI/](https://blazorfluentui.github.io/BlazorFluentUI/)
