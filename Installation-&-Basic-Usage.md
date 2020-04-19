@@ -81,6 +81,6 @@ While the components are not exactly equivalent, you can visit the [Fluent UI We
 
 We have two demo pages that demonstrate the look and operation of all components in this library.
 
-Server-side Demo:  [https://blazorfluentui.azurewebsites.net/](https://blazorfluentui.azurewebsites.net/
+Server-side Demo:  [https://blazorfluentui.azurewebsites.net/](https://blazorfluentui.azurewebsites.net/)
 
 Client-side Demo:  [https://blazorfluentui.github.io/BlazorFluentUI/](https://blazorfluentui.github.io/BlazorFluentUI/)
