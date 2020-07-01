@@ -1,3 +1,5 @@
+# How To Use: ClientSide Blazor
+
 ## Add required javascript file
 1. Add the following script-tag to ``wwwroot/index.html``
 ```
@@ -39,7 +41,7 @@ public static async Task Main(string[] args)
 	services.AddBlazorFluentUI();
 	...;
 }
-```d
+```
 
 ## Add CSS-class tag
 
