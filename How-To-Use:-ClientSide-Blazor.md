@@ -17,7 +17,7 @@
 
 ## Add BlazorFluentUI to ServiceProvider
 
-### From Blazor WebAssembly 3.2.0
+### Up on Blazor WebAssembly 3.2.0
 
 1. Add the BlazorFluentUI Service to ``Program.cs``
 
@@ -56,7 +56,7 @@ public static async Task Main(string[] args)
 
 ## Add CSS-class tag to RootComponents
 
-### From Blazor WebAssembly 3.2.0
+### Up on Blazor WebAssembly 3.2.0
 1. Add the CSS-class tag to RootComponents in ``Program.cs``
 
 ```
