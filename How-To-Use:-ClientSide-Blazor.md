@@ -1,5 +1,3 @@
-# How To Use: ClientSide Blazor
-
 ## Add required javascript file
 1. Add the following script-tag to ``wwwroot/index.html``
 ```
