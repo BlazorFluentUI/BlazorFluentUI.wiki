@@ -1,4 +1,4 @@
-## Add required javascript file
+## Add required javascript and css files
 1. Add the following link-tag and script-tags to ``wwwroot/index.html``
 ```
 <link rel="stylesheet" href="{your-project-name}.styles.css" />
