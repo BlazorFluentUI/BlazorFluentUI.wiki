@@ -1,12 +1,16 @@
-## Add required javascript file
+## Add required css and javascript files
 1. Add the following script-tag to ``Pages/_Host.cshtml``
 ```
+<link rel="stylesheet" href="{your-project-name}.styles.css" />
 <script src="_content/BlazorFluentUI.BFUBaseComponent/blazorFluentUi.min.js"></script>
 ```
+Notice that you need to replace {your-project-name} with your actual project's name. (No curly braces.) This is a result of using css isolation. If you write your own *.razor.css files, they will show up under this file as well.
+
 2. Optionally, add Microsoft's assets package to your ``Pages/_Host.cshtml`` file.
 ```
 <link rel="stylesheet" href="https://static2.sharepointonline.com/files/fabric/office-ui-fabric-core/11.0.0/css/fabric.min.css" />
 ```
+This file contains all of the icons that might be in use in this library plus many others. There are licensing requirements when using them, especially if you use the branding icons.
 
 **OR**
 
@@ -24,17 +28,6 @@ public static async Task Main(string[] args)
 	services.AddBlazorFluentUI();
 	...;
 }
-```
-
-## Add CSS-class tag
-
-1. Add the following style-tag to ``Pages/_Host.cshtml``
-```
-<head>
-	...;
-	<component type="typeof(BFUGlobalRules)" render-mode="ServerPrerendered" />
-	...;
-</head>
 ```
 
 ## Add BlazorFluentUI Namespace
