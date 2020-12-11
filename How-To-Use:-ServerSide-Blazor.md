@@ -22,7 +22,7 @@ This file contains all of the icons that might be in use in this library plus ma
 1. Add the BlazorFluentUI Service to ``Startup.cs``
 
 ```
-public static async Task Main(string[] args)
+public void ConfigureServices(IServiceCollection services)
 {
 	...;
 	services.AddBlazorFluentUI();
