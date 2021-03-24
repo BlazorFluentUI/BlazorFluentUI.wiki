@@ -68,4 +68,4 @@ More about Theming you can find [here](https://github.com/BlazorFluentUI/BlazorF
 # Ready for UI creation!
 While the components are not exactly equivalent, you can visit the [Fluent UI Website](https://developer.microsoft.com/en-us/fluentui#/controls/web) to see what the component properties do.  
 
-We have a [ServerSide Demo](https://blazorfluentui.azurewebsites.net/) and a [ClientSide Demo](https://www.blazorfluentui.net/) that demonstrate the look and operation of all components in this library.
+We have a [Server side Blazor demo](https://blazorfluentui.azurewebsites.net/) and a [Client side Blazor (WebAssembly) Demo](https://www.blazorfluentui.net/) that demonstrate the look and operation of all components in this library.
