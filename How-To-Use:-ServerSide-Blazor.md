@@ -2,9 +2,9 @@
 1. Add the following script-tag to ``Pages/_Host.cshtml``
 ```
 <link rel="stylesheet" href="{your-project-name}.styles.css" />
-<script src="_content/BlazorFluentUI.BFUBaseComponent/blazorFluentUi.min.js"></script>
+<script src="_content/BlazorFluentUI.CoreComponents/blazorFluentUi.min.js"></script>
 ```
-Notice that you need to replace {your-project-name} with your actual project's name. (No curly braces.) This is a result of using css isolation. If you write your own *.razor.css files, they will show up under this file as well.
+Notice: the {your-project-name}.styles.css tag should already be present (with your actual project's name and without curly braces). This is a result of using css isolation. If you write your own *.razor.css files, they will show up under this file as well. If the tag is not there, make sure to add it.
 
 2. Optionally, add Microsoft's assets package to your ``Pages/_Host.cshtml`` file.
 ```
@@ -37,26 +37,33 @@ public void ConfigureServices(IServiceCollection services)
 ```
 @using BlazorFluentUI
 ```
-All Components within BlazorFluentUI use BFU* prefix so you won't find many name collisions.
+
+If you are using one of the List components in your pages, also add 
+```
+@using BlazorFluentUI.Lists
+```
+
+The components within BlazorFluentUI don't use a prefix. This makes comparing components to their React sibling easy and transparent. Unfortunately this leads to a name collisions with the `List` component. To prevent this you need to provide the full name for the List component (`BlazorFluentUI.Lists.List`) in your .razor files.
 
 ## Add Themes
 
 1. Add following as most outside Component to ``App.razor``
 ```
-<BFUTheme>
-	<...>
-		<Router AppAssembly="typeof(Startup).Assembly" />
-	</...>
-</BFUTheme>
+<Theme>
+	<Router AppAssembly="typeof(Program).Assembly" />
+		<...>
+	</Router>
+</Theme>
 ```
 More about Theming you can find [here](https://github.com/BlazorFluentUI/BlazorFluentUI/wiki/Theming---defaults-and-custom "Wiki Theme").
 
 ## Add Layer
-1. Add following tag to ``App.razor`` to provide components which requires a `BFULayer` (i.e. BFUModal, BFUCallout, BFUTooltip, etc... anything that pops up over already drawn stuff)
+1. Add following tag to ``App.razor`` to provide components which requires a `Layer` (i.e. Modal, Callout, Tooltip, etc... anything that pops up over already drawn stuff)
 ```
-<BFULayerHost Style="display:flex; flex-direction: row;width:100vw">
-    <Router AppAssembly="typeof(Startup).Assembly" />
-</BFULayerHost>
+    <Router AppAssembly="typeof(Program).Assembly" />
+        <...>
+    </Router>
+    <LayerHost />
 ```
 # Ready for UI creation!
 While the components are not exactly equivalent, you can visit the [Fluent UI Website](https://developer.microsoft.com/en-us/fluentui#/controls/web) to see what the component properties do.  
