@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="{your-project-name}.styles.css" />
 <script src="_content/BlazorFluentUI.CoreComponents/blazorFluentUi.min.js"></script>
 ```
-Notice: the {your-project-name}.styles.css tag should already be present (with your actual project's name and without curly braces). This is a result of using css isolation. If you write your own *.razor.css files, they will show up under this file as well. If the tag is not there, make sure to add it.
+Notice: the {your-project-name}.styles.css tag should already be present (with your actual project's name and without curly braces). This is a result of using css isolation. If you write your own *.razor.css files, they will be bundled into this file as well. If the tag is not there, make sure to add it.
 
 2. Optionally, add Microsoft's assets package to your ``Pages/_Host.cshtml`` file.
 ```
@@ -68,4 +68,4 @@ More about Theming you can find [here](https://github.com/BlazorFluentUI/BlazorF
 # Ready for UI creation!
 While the components are not exactly equivalent, you can visit the [Fluent UI Website](https://developer.microsoft.com/en-us/fluentui#/controls/web) to see what the component properties do.  
 
-We have a [Server side Blazor demo](https://blazorfluentui.azurewebsites.net/) and a [Client side Blazor (WebAssembly) Demo](https://www.blazorfluentui.net/) that demonstrate the look and operation of all components in this library.
+We have a [Blazor Server demo](https://blazorfluentui.azurewebsites.net/) and a [Blazor WebAssembly demo](https://www.blazorfluentui.net/) that demonstrate the look and operation of all components in this library.
