@@ -17,6 +17,12 @@ This file contains all of the icons that might be in use in this library plus ma
 2. Use the tool here to generate your own MS font package: https://uifabricicons.azurewebsites.net/ \
 (Remember that the assets package has a more restrictive license. You are required to use it with/for some type of Microsoft product. However, one of their engineers said that using it hosted on Azure would be enough... but we are not lawyers, so use caution.)
 
+3. If you want to use the (experimental) RichTextEditor component, add the following lines
+```
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+<script src="_content/BlazorFluentUI.CoreComponents/richTextEditor.js"></script>
+```
+
 ## Add BlazorFluentUI to ServiceProvider
 
 1. Add the BlazorFluentUI Service to ``Startup.cs``
