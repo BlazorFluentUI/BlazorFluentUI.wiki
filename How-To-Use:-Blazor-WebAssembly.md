@@ -15,7 +15,7 @@ This file contains all of the icons that might be in use in this library plus ma
 **OR**
 
 2. Use the tool here to generate your own MS font package: https://uifabricicons.azurewebsites.net/ \
-(Remember that the assets package has a more restrictive license. You are required to use it with/for some type of Microsoft product. However, one of their engineers said that using it hosted on Azure would be enough... but I'm not a lawyer, so use caution.)
+(Remember that the assets package has a more restrictive license. You are required to use it with/for some type of Microsoft product. However, one of their engineers said that using it hosted on Azure would be enough... but we are not lawyers, so use caution.)
 
 3. If you want to use the (experimental) RichTextEditor component, add the following lines
 ```
@@ -42,7 +42,7 @@ public static async Task Main(string[] args)
 ```
 @using BlazorFluentUI
 ```
-The components within BlazorFluentUI don't use a prefix. This makes comparing components to their React sibling easy and transparent. Unfortunately this leads to a naming collisions with the `List` and `NavLink` components. When using (one of) these components, you need to provide the full name (`BlazorFluentUI.Lists.List`,`BlazorFluentUI.Routing.NavLink` ) and add the correct `@using' statements in your .razor and .razor.cs files:
+The components within BlazorFluentUI don't use a prefix. This makes comparing components to their React sibling easy and transparent. Unfortunately this leads to a naming collisions with the `List` and `NavLink` components. When using (one of) these components, you need to provide the full name (`BlazorFluentUI.Lists.List`, `BlazorFluentUI.Routing.NavLink` ) and add the correct `@using' statements in your .razor and .razor.cs files:
 ```
 @using BlazorFluentUI.Lists
 ...
