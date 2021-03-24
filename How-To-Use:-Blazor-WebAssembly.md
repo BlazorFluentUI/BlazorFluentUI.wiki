@@ -47,7 +47,7 @@ If you are using one of the List components in your pages, also add
 @using BlazorFluentUI.Lists
 ```
 
-The components within BlazorFluentUI don't use a prefix. This makes comparing components to their React sibling easy and transparent. Unfortunately this leads to a name collisions with the `List` component. To prevent this you need to provide the full name for the List component (`BlazorFluentUI.Lists.List`) in your .razor files.
+The components within BlazorFluentUI don't use a prefix. This makes comparing components to their React sibling easy and transparent. Unfortunately this leads to a naming collisions with the `List` and `NavLink` components. To prevent this you need to provide the full name for these components (`BlazorFluentUI.Lists.List`,`BlazorFluentUI.Routing.NavLink` ) and add the correct `@using' statements in your .razor files.
 
 ## Add Themes
 
