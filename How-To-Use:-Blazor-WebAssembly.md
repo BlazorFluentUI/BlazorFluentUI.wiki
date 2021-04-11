@@ -1,8 +1,8 @@
 ## Add required javascript and css files
 1. Add the following link-tag and script-tags to ``wwwroot/index.html``
+The library is using fuctionality avialable since .NET 5 to automatically load the required JavaScript when needed. No need to add script tag.
 ```
 <link rel="stylesheet" href="{your-project-name}.styles.css" />
-<script src="_content/BlazorFluentUI.CoreComponents/blazorFluentUi.min.js"></script>
 ```
 Notice: the {your-project-name}.styles.css tag should already be present (with your actual project's name and without curly braces). This is a result of using css isolation. If you write your own *.razor.css files, they will be bundled into this file as well. If the tag is not there, make sure to add it.
 
