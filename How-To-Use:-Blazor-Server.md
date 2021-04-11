@@ -4,7 +4,6 @@ The library is using fuctionality avialable since .NET 5 to automatically load t
 1. Make sure the stylesheet tag for your project is added to ``Pages/_Host.cshtml``
 ```
 <link rel="stylesheet" href="{your-project-name}.styles.css" />
-
 ```
 Notice: the {your-project-name}.styles.css tag should already be present (with your actual project's name and without curly braces). This is a result of using css isolation. If you write your own *.razor.css files, they will be bundled into this file as well. If the tag is not there, make sure to add it.
 
